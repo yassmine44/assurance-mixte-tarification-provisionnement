@@ -170,7 +170,7 @@ v = 1 / (1 + taux_technique)
 date_inventaire = datetime(2014, 12, 31).date()
 
 
-def valeurs_unitaires(age, duree):
+def valeurs_unitaires(age, duree, *, gestion_avec_survie=False):
     deces = 0.0
     gestion = 0.0
 
@@ -178,7 +178,10 @@ def valeurs_unitaires(age, duree):
         age_annee = age + annee
         nombre_deces = td99[age_annee] - td99[age_annee + 1]
         deces += (nombre_deces / td99[age]) * v ** (annee + 0.5)
-        gestion += taux_gestion * v ** annee
+        frais_annee = taux_gestion * v ** annee
+        if gestion_avec_survie:
+            frais_annee *= tv99[age_annee] / tv99[age]
+        gestion += frais_annee
 
     vie = (tv99[age + duree] / tv99[age]) * v ** duree
     return deces, vie, gestion
@@ -217,12 +220,15 @@ def calculer_police(police):
 
     age_dernier = age + anciennete
     restant = duree - anciennete
-    tarif_dernier = sum(valeurs_unitaires(age_dernier, restant))
-
+    tarif_dernier = sum(
+        valeurs_unitaires(age_dernier, restant, gestion_avec_survie=True)
+    )
     if restant == 1:
         tarif_prochain = 1.0
     else:
-        tarif_prochain = sum(valeurs_unitaires(age_dernier + 1, restant - 1))
+        tarif_prochain = sum(
+            valeurs_unitaires(age_dernier + 1, restant - 1, gestion_avec_survie=True)
+        )
 
     tarif_inventaire = (1 - poids) * tarif_dernier + poids * tarif_prochain
     provision = capital * tarif_inventaire
