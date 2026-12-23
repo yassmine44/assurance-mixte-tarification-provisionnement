@@ -1,0 +1,13 @@
+﻿Contrôle;Polices en échec;Statut
+Primes : pure ≤ inventaire ≤ commerciale (unique);0;OK
+Primes : pure ≤ inventaire ≤ commerciale (annuelle);0;OK
+PA inventaire − PA pure = β·K;0;OK
+Prime unique < capital (actualisation);0;OK
+0 ≤ PM prime annuelle ≤ PM prime unique;0;OK
+PM prime unique ≤ capital;0;OK
+PM prime unique ≥ prime unique d'inventaire (la PM croît);0;OK
+Valeur de rachat = (1 − FRA)·PM;0;OK
+0 ≤ FRA ≤ 5 %;0;OK
+0 < capital réduit ≤ (1 − FRE)·K;0;OK
+Rentes au terme > 0;0;OK
+Aucune valeur manquante dans les résultats;0;OK
